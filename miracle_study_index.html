@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>معجزة الدراسة – المساعد الدراسي</title>
+  <meta name="description" content="مساعدك الدراسي اليومي: خطط مراجعة، ملخصات، اختبارات قصيرة، وجدول مراجعة قابل للتخصيص."/>
+  <style>
+    :root{
+      --bg:#0A0A0A; --panel:#0F0F0F; --gold:#F0C674; --gold-2:#B8860B; --muted:#BDBDBD;
+      --radius:14px; --maxw:1100px;
+      font-family: Inter, 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+    }
+    html,body{height:100%}
+    body{
+      margin:0; background:linear-gradient(180deg,var(--bg),#111111); color:#fff;
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      direction:rtl;
+    }
+    .wrap{max-width:var(--maxw);margin:28px auto;padding:28px;}
+    .card{background:linear-gradient(180deg,var(--panel),#151515);border:1px solid rgba(255,214,102,0.06);border-radius:var(--radius);box-shadow:0 6px 30px rgba(0,0,0,0.6);padding:20px}
+    header{display:flex;align-items:center;gap:16px;justify-content:space-between;margin-bottom:18px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{
+      width:64px;height:64px;border-radius:16px;
+      background:conic-gradient(from 200deg,#FFD54F,#B8860B 60%,#F0C674 120%);
+      display:flex;align-items:center;justify-content:center;color:#111;font-weight:800;font-size:20px;
+      box-shadow:0 6px 20px rgba(180,140,20,0.12), inset 0 -6px 20px rgba(0,0,0,0.2)
+    }
+    h1{font-size:20px;margin:0;color:var(--gold)}
+    p.lead{margin:6px 0 0;color:var(--muted);max-width:720px}
+    nav{display:flex;gap:12px;align-items:center}
+    .btn{background:var(--gold);color:#0b0b0b;padding:10px 16px;border-radius:12px;border:0;font-weight:700;cursor:pointer}
+    .ghost{background:transparent;border:1px solid rgba(255,214,102,0.12);color:var(--gold);padding:8px 12px;border-radius:10px;cursor:pointer}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:20px}
+    .feature{padding:18px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border:1px solid rgba(255,214,102,0.03)}
+    footer{margin-top:26px;text-align:center;color:var(--muted);font-size:13px}
+    form .row{display:flex;gap:10px;flex-direction:column}
+    label{font-size:13px;color:var(--muted);margin-bottom:6px}
+    input,textarea,select,button{
+      background:#0b0b0b;border:1px solid rgba(255,255,255,0.03);padding:10px;border-radius:8px;color:#fff;
+    }
+    textarea{min-height:120px;resize:vertical}
+    .two{display:flex;gap:10px}
+    @media(min-width:760px){.two{flex-direction:row}}
+    .badge{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(255,214,102,0.07);color:var(--gold);font-weight:700}
+    .hero{display:flex;gap:18px;align-items:center}
+    .hero-left{flex:1}
+    .hero-right{width:380px}
+    .small{font-size:13px;color:var(--muted)}
+    .streak{display:inline-block;padding:10px 14px;border-radius:12px;background:linear-gradient(90deg,rgba(184,134,11,0.12),rgba(240,198,116,0.06));color:var(--gold);font-weight:700}
+    code{background:rgba(255,255,255,0.02);padding:6px;border-radius:6px;color:var(--gold);font-weight:700}
+    .center{display:flex;justify-content:center;align-items:center}
+    .panel-mini{padding:12px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,214,102,0.03)}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="card">
+      <div class="brand">
+        <div class="logo">MM</div>
+        <div>
+          <h1>معجزة الدراسة – المساعد الدراسي</h1>
+          <p class="lead">خطط مراجعة ذكية • ملخصات فورية • اختبارات قصيرة • خطط يومية قابلة للتخصيص</p>
+        </div>
+      </div>
+      <nav>
+        <button class="ghost" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">تواصل</button>
+        <button class="btn" onclick="startRoutine()">ابدأ روتين اليوم</button>
+      </nav>
+    </header>
+
+    <section class="card hero">
+      <div class="hero-left">
+        <span class="badge">نسخة مجانية</span>
+        <h2 style="margin:10px 0;color:var(--gold)">ابدأ مذاكرتك بذكاء — خطة 30 دقيقة يومية</h2>
+        <p class="small">اختر المادة، اضغط "ابدأ"، واحصل على خطة مراجعة سريعة، ملخص، واختبار قصير. مناسب للبكالوريا والجامعات.</p>
+
+        <div style="margin-top:18px" class="two">
+          <select id="subject" style="flex:1">
+            <option value="الرياضيات">الرياضيات</option>
+            <option value="الفيزياء">الفيزياء</option>
+            <option value="اللغات">اللغات</option>
+            <option value="التاريخ">التاريخ</option>
+            <option value="القوانين">القوانين</option>
+          </select>
+          <select id="level" style="width:160px">
+            <option value="ثانوية">ثانوية</option>
+            <option value="جامعي">جامعي</option>
+            <option value="عام">عام</option>
+          </select>
+        </div>
+
+        <div style="margin-top:14px;display:flex;gap:10px">
+          <button class="btn" onclick="startRoutine()">ابدأ الآن</button>
+          <button class="ghost" onclick="showDemo()">عرض توضيحي</button>
+        </div>
+
+        <div style="margin-top:16px" class="small">سجل تقدمك واحصل على نصائح مخصصة كل يوم. <span class="streak">سلسلة: <span id="streakNum">3</span> أيام</span></div>
+      </div>
+
+      <div class="hero-right">
+        <div class="card panel-mini">
+          <h3 style="margin:0 0 8px;color:var(--gold)">خلاصة سريعة</h3>
+          <p class="small" id="summaryText">اضغط "ابدأ الآن" لتحصل على الخلاصة.</p>
+          <hr style="border:none;border-top:1px solid rgba(255,214,102,0.04);margin:12px 0">
+          <div class="center"><button class="ghost" onclick="copySummary()">انسخ الخلاصة</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:18px">
+      <h3 style="color:var(--gold);margin-top:0">مزايا المساعد الدراسي</h3>
+      <div class="grid">
+        <div class="feature"><h3>خطة ذكية</h3><p class="small">خطة 30 دقيقة جاهزة بناءً على المادة والمستوى.</p></div>
+        <div class="feature"><h3>ملخص فوري</h3><p class="small">تلخيص الدرس في 5 نقاط سهلة الحفظ.</p></div>
+        <div class="feature"><h3>اختبار قصير</h3><p class="small">أسئلة سريعة لتقييم الفهم مع حلول.</p></div>
+        <div class="feature"><h3>تتبع التقدم</h3><p class="small">سجل الأيام، نسبة الإنجاز، وسلسلة الاستمرارية.</p></div>
+        <div class="feature"><h3>نصائح يومية</h3><p class="small">نصائح ذهنية ومذاكرة موجهة حسب أدائك.</p></div>
+        <div class="feature"><h3>مجاناً للبدء</h3><p class="small">ابدأ مجانًا وجرب الميزات الأساسية فورًا.</p></div>
+      </div>
+    </section>
+
+    <section class="card" id="contact" style="margin-top:18px">
+      <h3 style="color:var(--gold);margin-top:0">تواصل معنا / اطلب نسخة مخصصة</h3>
+      <form id="contactForm" action="https://formspree.io/f/your_form_id_here" method="POST">
+        <div class="row">
+          <label>الاسم</label>
+          <input type="text" name="name" placeholder="اسمك الكامل" required>
+          <label>البريد الإلكتروني (اختياري)</label>
+          <input type="email" name="_replyto" placeholder="email@example.com">
+          <label>رسالتك / ماذا تحتاج؟</label>
+          <textarea name="message" placeholder="أخبرنا عن المادة أو الخطة التي تريدها"></textarea>
+          <div style="display:flex;gap:10px;margin-top:10px">
+            <button type="submit" class="btn">أرسل الطلب</button>
+            <button type="button" class="ghost" onclick="copySummary()">انسخ الخلاصة</button>
+          </div>
+        </div>
+      </form>
+      <p class="small" style="margin-top:10px;color:var(--muted)">ملاحظة: استبدل formspree ID في حقل action بمعرف حسابك في Formspree أو أي خدمة استلام نماذج تريدها.</p>
+    </section>
+
+    <footer style="margin-top:18px" class="small">© معجزة الدراسة — مساعدك الدراسي • صمم بسرعة وابدأ الآن</footer>
+  </div>
+
+<script>
+  // Simple demo generator and lightweight storage (no backend)
+  function startRoutine(){
+    const subj = document.getElementById('subject').value;
+    const level = document.getElementById('level').value;
+    const plan = [
+      "مراجعة سريعة للنقاط الأساسية - 10 دقائق",
+      "حل 5 أسئلة تطبيقية - 10 دقائق",
+      "مراجعة الأخطاء وتلخيص - 7 دقائق",
+      "مراجعة سريعة للملاحظات - 3 دقائق"
+    ];
+    const summary = [
+      "النقطة الأساسية: راجع التعريفات والمصطلحات.",
+      "قانون/قيمة مهمة: ادرس أمثلة تطبيقية.",
+      "خطأ شائع: عدم قراءة السؤال بعناية.",
+      "نصيحة: استخدم الذاكرة التصويرية."
+    ];
+    const out = "مادة: "+subj+" | مستوى: "+level+"\\n\\nخطة سريعة:\\n- "+plan.join("\\n- ")+"\\n\\nملخص مختصر:\\n- "+summary.join("\\n- ");
+    document.getElementById('summaryText').innerText = out;
+    // increase streak in localStorage
+    try {
+      let s = parseInt(localStorage.getItem('mm_streak')||'0')+1;
+      localStorage.setItem('mm_streak', s);
+      document.getElementById('streakNum').innerText = s;
+    } catch(e){}
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function showDemo(){ 
+    document.getElementById('summaryText').innerText = "مثال: ملخص درس في 5 نقاط...\\n1) الفكرة الأساسية\\n2) قاعدة مهمة\\n3) مثال\\n4) أخطاء شائعة\\n5) تمرين سريع"; 
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function copySummary(){
+    const txt = document.getElementById('summaryText').innerText;
+    navigator.clipboard && navigator.clipboard.writeText(txt);
+    alert('تم نسخ الخلاصة إلى الحافظة!');
+  }
+  // on load: show stored streak
+  document.addEventListener('DOMContentLoaded', ()=>{
+    const s = localStorage.getItem('mm_streak')||3;
+    document.getElementById('streakNum').innerText = s;
+  });
+</script>
+</body>
+</html>
